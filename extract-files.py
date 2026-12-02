@@ -27,6 +27,9 @@ namespace_imports = [
 ]
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/audio_platform_info.xml': blob_fixup()
+        .regex_replace('<param key="mono_speaker" value="right"/>', '<param key="mono_speaker" value="left"/>')
+        .regex_replace('name="SND_DEVICE_OUT_VOICE_SPEAKER_2" interface="INT0_MI2S_RX"', 'name="SND_DEVICE_OUT_VOICE_SPEAKER_2" backend="speaker" interface="TERT_MI2S_RX"'),
     ('vendor/lib/libmmcamera_faceproc.so', 'vendor/lib/libmmcamera_faceproc2.so'): blob_fixup()
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
